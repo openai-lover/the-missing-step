@@ -1,0 +1,135 @@
+[
+  {
+    "id": 1,
+    "name": "read_docs",
+    "args": {},
+    "result": {
+      "guide": "# Pocket Almanac\nCreate a local calendar from the December workshop list.\n```sh\nnode tools/check.mjs\nnode tools/labels.mjs\nnode bin/export.mjs\n```\n",
+      "steps": [
+        "node tools/check.mjs",
+        "node tools/labels.mjs",
+        "node bin/export.mjs"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "name": "run_recipe",
+    "args": {
+      "mode": "original",
+      "line": ""
+    },
+    "result": {
+      "error": "Calendar unavailable",
+      "steps": [
+        {
+          "line": "node tools/check.mjs",
+          "log": [
+            "CSV ready"
+          ],
+          "error": ""
+        },
+        {
+          "line": "node tools/labels.mjs",
+          "log": [
+            "Labels ready"
+          ],
+          "error": ""
+        },
+        {
+          "line": "node bin/export.mjs",
+          "log": [],
+          "error": "Calendar unavailable"
+        }
+      ],
+      "files": [
+        "labels.tmp"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "name": "compare_runs",
+    "args": {},
+    "result": {
+      "maintainer": [
+        "regional.idx",
+        "labels.tmp",
+        "events.ics"
+      ],
+      "fresh": [
+        "labels.tmp"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "name": "inspect_tree",
+    "args": {},
+    "result": {
+      "events.csv": "name,local,zone\nCoffee,2026-12-22T09:15:00,PST\nLanterns,2026-12-22T12:10:00,KST\nBells,2026-12-22T09:45:00,GMT\n",
+      "package.json": "{\n  \"name\": \"pocket-almanac\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"colours\": \"node tools/prepare-cache.mjs\",\n    \"index\": \"node tools/prepare-calendar.mjs\",\n    \"calendar\": \"node bin/export.mjs\"\n  }\n}\n",
+      "README.md": "# Pocket Almanac\nCreate a local calendar from the December workshop list.\n```sh\nnode tools/check.mjs\nnode tools/labels.mjs\nnode bin/export.mjs\n```\n",
+      "zones.json": "{\"PST\":-480,\"KST\":540,\"GMT\":0}\n",
+      "bin/export.mjs": "import fs from 'node:fs';\ntry {\n const map=JSON.parse(fs.readFileSync('regional.idx','utf8'));\n const rows=fs.readFileSync('events.csv','utf8').trim().split(/\\r?\\n/).slice(1).map(row=>{\n  const [title,local,zone]=row.split(',');\n  if (!Number.isFinite(map[zone])) throw Error();\n  const utc=new Date(Date.parse(local+'Z')-map[zone]*60000).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';\n  return 'BEGIN:VEVENT\\r\\nUID:'+title+'@almanac.invalid\\r\\nDTSTAMP:20261201T000000Z\\r\\nDTSTART:'+utc+'\\r\\nSUMMARY:'+title+'\\r\\nEND:VEVENT';\n }).sort((a,b)=>a.split('DTSTART:')[1].localeCompare(b.split('DTSTART:')[1]));\n fs.writeFileSync('events.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Almanac//EN',...rows,'END:VCALENDAR',''].join('\\r\\n'));\n console.log('Written events.ics');\n} catch {throw Error('Calendar unavailable');}\n",
+      "tools/check.mjs": "import fs from 'node:fs';\nif(!fs.readFileSync('events.csv','utf8').startsWith('name,local,zone'))throw Error('Bad header');\nconsole.log('CSV ready');\n",
+      "tools/labels.mjs": "import fs from 'node:fs';\nfs.writeFileSync('labels.tmp','en');\nconsole.log('Labels ready');\n",
+      "tools/prepare-cache.mjs": "import fs from 'node:fs';\nfs.writeFileSync('colours.tmp','{\"event\":\"red\"}');\nconsole.log('Colour cache ready');\n",
+      "tools/prepare-calendar.mjs": "import fs from 'node:fs';\nconst offsets=JSON.parse(fs.readFileSync('zones.json','utf8'));\nfs.writeFileSync('regional.idx',JSON.stringify(offsets));\nconsole.log('Regions indexed');\n"
+    }
+  },
+  {
+    "id": 5,
+    "name": "run_recipe",
+    "args": {
+      "mode": "trial",
+      "line": "node tools/prepare-cache.mjs"
+    },
+    "result": {
+      "line": "node tools/prepare-cache.mjs",
+      "error": "Calendar unavailable",
+      "calendar": "",
+      "success": false
+    }
+  },
+  {
+    "id": 6,
+    "name": "run_recipe",
+    "args": {
+      "mode": "trial",
+      "line": "node tools/prepare-calendar.mjs"
+    },
+    "result": {
+      "line": "node tools/prepare-calendar.mjs",
+      "error": "",
+      "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Almanac//EN\r\nBEGIN:VEVENT\r\nUID:Lanterns@almanac.invalid\r\nDTSTAMP:20261201T000000Z\r\nDTSTART:20261222T031000Z\r\nSUMMARY:Lanterns\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:Bells@almanac.invalid\r\nDTSTAMP:20261201T000000Z\r\nDTSTART:20261222T094500Z\r\nSUMMARY:Bells\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:Coffee@almanac.invalid\r\nDTSTAMP:20261201T000000Z\r\nDTSTART:20261222T171500Z\r\nSUMMARY:Coffee\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "success": true
+    }
+  },
+  {
+    "id": 7,
+    "name": "propose_line",
+    "args": {
+      "line": "node tools/prepare-calendar.mjs",
+      "evidence": "The export step fails with 'Calendar unavailable' because regional.idx is missing, which is created by tools/prepare-calendar.mjs. Running this command successfully generates the required regional index and produces a valid calendar in events.ics."
+    },
+    "result": {
+      "nomination": "node tools/prepare-calendar.mjs",
+      "observation": "The export step fails with 'Calendar unavailable' because regional.idx is missing, which is created by tools/prepare-calendar.mjs. Running this command successfully generates the required regional index and produces a valid calendar in events.ics."
+    }
+  },
+  {
+    "id": 8,
+    "name": "request_replay",
+    "args": {},
+    "result": {
+      "verdict": "verified",
+      "passes": [
+        "B",
+        "B",
+        "B"
+      ],
+      "runs": 12
+    }
+  }
+]

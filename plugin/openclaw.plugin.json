@@ -1,0 +1,20 @@
+{
+  "id": "missing-step",
+  "name": "Missing Step",
+  "version": "1.0.0",
+  "contracts": {
+    "tools": [
+      "read_docs",
+      "inspect_tree",
+      "run_recipe",
+      "compare_runs",
+      "propose_line",
+      "request_replay"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  }
+}

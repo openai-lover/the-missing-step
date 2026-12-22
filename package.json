@@ -1,0 +1,14 @@
+{
+  "name": "the-missing-step",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node tests.mjs",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "quickjs-emscripten": "0.32.0",
+    "ajv": "8.20.0"
+  }
+}

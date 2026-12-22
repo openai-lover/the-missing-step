@@ -1,0 +1,6 @@
+--- a/README.md
++++ b/README.md
+@@ -5,2 +5,3 @@
+ node tools/labels.mjs
++node tools/prepare-calendar.mjs
+ node bin/export.mjs

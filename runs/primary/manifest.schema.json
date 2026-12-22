@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "required": [
+    "line",
+    "source",
+    "verdict",
+    "passes",
+    "runs",
+    "engine"
+  ],
+  "properties": {
+    "line": {
+      "type": "string",
+      "pattern": "^node (tools|tasks)/[a-z-]+[.]mjs$"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "verdict": {
+      "const": "verified"
+    },
+    "passes": {
+      "const": 3
+    },
+    "runs": {
+      "const": 12
+    },
+    "engine": {
+      "type": "string"
+    }
+  }
+}

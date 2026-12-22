@@ -1,0 +1,15 @@
+{
+  "line": "node tools/prepare-calendar.mjs",
+  "source": "7f9f49d1ecb3274be1f488a08d9ab4e692a6829dba4096a119c383694e318d90",
+  "verdict": "verified",
+  "passes": 3,
+  "runs": 12,
+  "engine": "QuickJS WASM 0.32.0 / Node v24.24.0",
+  "agent": "OpenClaw 2026.12.17",
+  "model": "Qwen3-4B-Instruct-2507 Q4_K_M",
+  "order": "ADBC BCDA CADB",
+  "tz": "UTC via ISO Z",
+  "locale": "fixed ISO dates",
+  "seed": 31,
+  "fresh": "zero host mounts, new VM per command, new object store per run"
+}

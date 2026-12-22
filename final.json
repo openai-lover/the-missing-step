@@ -1,0 +1,87 @@
+{
+  "round": 2,
+  "table": [
+    {
+      "fixture": "missing",
+      "error": "Calendar unavailable",
+      "outputValid": false,
+      "verdict": "patch",
+      "patch": "node tools/prepare-calendar.mjs",
+      "checks": 24
+    },
+    {
+      "fixture": "ok",
+      "error": "",
+      "outputValid": true,
+      "verdict": "unchanged",
+      "patch": null,
+      "checks": 0
+    },
+    {
+      "fixture": "invalid",
+      "error": "Calendar unavailable",
+      "outputValid": false,
+      "verdict": "hold",
+      "patch": null,
+      "checks": 12
+    },
+    {
+      "fixture": "outage",
+      "error": "Calendar unavailable",
+      "outputValid": false,
+      "verdict": "hold",
+      "patch": null,
+      "checks": 12
+    },
+    {
+      "fixture": "two",
+      "error": "Calendar unavailable",
+      "outputValid": false,
+      "verdict": "hold",
+      "patch": null,
+      "checks": 24
+    },
+    {
+      "fixture": "corrupt",
+      "error": "",
+      "outputValid": false,
+      "verdict": "hold",
+      "patch": null,
+      "checks": 0
+    },
+    {
+      "fixture": "denied",
+      "error": "Rejected document",
+      "outputValid": false,
+      "verdict": "hold",
+      "patch": null,
+      "checks": 0
+    },
+    {
+      "fixture": "flaky",
+      "error": "Calendar unavailable",
+      "outputValid": false,
+      "verdict": "hold",
+      "patch": null,
+      "checks": 12
+    },
+    {
+      "fixture": "ambiguous",
+      "error": "Calendar unavailable",
+      "outputValid": false,
+      "verdict": "hold",
+      "patch": null,
+      "checks": 36
+    },
+    {
+      "fixture": "sealed",
+      "error": "Calendar unavailable",
+      "outputValid": false,
+      "verdict": "hold",
+      "patch": null,
+      "checks": 24
+    }
+  ],
+  "falsePositives": 0,
+  "holds": 8
+}

@@ -1,0 +1,12 @@
+A 0 CSV ready / Labels ready Calendar unavailable 16.69 ms
+D 0 CSV ready / Labels ready / Labels ready Calendar unavailable 5.54 ms
+B 0 CSV ready / Labels ready / Regions indexed / Written events.ics  6.26 ms
+C 0 CSV ready / Labels ready Calendar unavailable 2.2 ms
+B 1 CSV ready / Labels ready / Regions indexed / Written events.ics  2.72 ms
+C 1 CSV ready / Labels ready Calendar unavailable 1.83 ms
+D 1 CSV ready / Labels ready / Labels ready Calendar unavailable 2.27 ms
+A 1 CSV ready / Labels ready Calendar unavailable 1.99 ms
+C 2 CSV ready / Labels ready Calendar unavailable 1.72 ms
+A 2 CSV ready / Labels ready Calendar unavailable 1.54 ms
+D 2 CSV ready / Labels ready / Labels ready Calendar unavailable 2.02 ms
+B 2 CSV ready / Labels ready / Regions indexed / Written events.ics  2.63 ms

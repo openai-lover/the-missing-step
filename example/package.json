@@ -1,0 +1,10 @@
+{
+  "name": "pocket-almanac",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "colours": "node tools/prepare-cache.mjs",
+    "index": "node tools/prepare-calendar.mjs",
+    "calendar": "node bin/export.mjs"
+  }
+}
